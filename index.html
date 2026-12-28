@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valores de Blox Fruits</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .contenedor {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+    }
+    p.subtitulo {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+    .controles {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-size: 16px;
+      flex: 1;
+      min-width: 150px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #334155;
+    }
+    th {
+      background-color: #0284c7;
+      color: white;
+    }
+    tr:hover {
+      background-color: #334155;
+    }
+    .etiqueta {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .Mitica { background-color: #ef4444; color: white; }
+    .Legendaria { background-color: #a855f7; color: white; }
+    .Rara { background-color: #3b82f6; color: white; }
+    .Comun { background-color: #64748b; color: white; }
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>🍎 Valores de Blox Fruits</h1>
+    <p class="subtitulo">Lista de referencia para intercambios (puedes editar los valores fácilmente)</p>
+
+    <div class="controles">
+      <input type="text" id="buscador" placeholder="Buscar fruta... (ej: Kitsune)" onkeyup="filtrarFrutas()">
+      <select id="filtroRareza" onchange="filtrarFrutas()">
+        <option value="Todas">Todas las rarezas</option>
+        <option value="Mitica">Mítica</option>
+        <option value="Legendaria">Legendaria</option>
+        <option value="Rara">Rara</option>
+        <option value="Comun">Común</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Fruta</th>
+          <th>Rareza</th>
+          <th>Valor de Trade</th>
+          <th>Demanda</th>
+        </tr>
+      </thead>
+      <tbody id="tablaFrutas">
+        <tr>
+          <td>Kitsune</td>
+          <td><span class="etiqueta Mitica">Mítica</span></td>
+          <td>115,000,000</td>
+          <td>Alta</td>
+        </tr>
+        <tr>
+          <td>Dragon</td>
+          <td><span class="etiqueta Mitica">Mítica</span></td>
+          <td>110,000,000</td>
+          <td>Muy Alta</td>
+        </tr>
+        <tr>
+          <td>Leopard</td>
+          <td><span class="etiqueta Mitica">Mítica</span></td>
+          <td>40,000,000</td>
+          <td>Alta</td>
+        </tr>
+        <tr>
+          <td>Dough</td>
+          <td><span class="etiqueta Mitica">Mítica</span></td>
+          <td>25,000,000</td>
+          <td>Alta</td>
+        </tr>
+        <tr>
+          <td>T-Rex</td>
+          <td><span class="etiqueta Mitica">Mítica</span></td>
+          <td>20,000,000</td>
+          <td>Media-Alta</td>
+        </tr>
+        <tr>
+          <td>Buddha</td>
+          <td><span class="etiqueta Legendaria">Legendaria</span></td>
+          <td>8,000,000</td>
+          <td>Muy Alta</td>
+        </tr>
+        <tr>
+          <td>Portal</td>
+          <td><span class="etiqueta Legendaria">Legendaria</span></td>
+          <td>8,000,000</td>
+          <td>Alta</td>
+        </tr>
+        <tr>
+          <td>Magma</td>
+          <td><span class="etiqueta Rara">Rara</span></td>
+          <td>850,000</td>
+          <td>Media</td>
+        </tr>
+        <tr>
+          <td>Light</td>
+          <td><span class="etiqueta Rara">Rara</span></td>
+          <td>650,000</td>
+          <td>Media</td>
+        </tr>
+        <tr>
+          <td>Rocket</td>
+          <td><span class="etiqueta Comun">Común</span></td>
+          <td>5,000</td>
+          <td>Baja</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      Nota: Los valores son aproximados y pueden cambiar tras cada actualización del juego.
+    </footer>
+  </div>
+
+  <script>
+    function filtrarFrutas() {
+      const texto = document.getElementById("buscador").value.toLowerCase();
+      const rareza = document.getElementById("filtroRareza").value;
+      const filas = document.getElementById("tablaFrutas").getElementsByTagName("tr");
+
+      for (let i = 0; i < filas.length; i++) {
+        const nombreFruta = filas[i].getElementsByTagName("td")[0].textContent.toLowerCase();
+        const rarezaFruta = filas[i].getElementsByTagName("td")[1].textContent;
+
+        const coincideTexto = nombreFruta.includes(texto);
+        const coincideRareza = (rareza === "Todas") ||
+          (rareza === "Mitica" && rarezaFruta === "Mítica") ||
+          (rareza === "Legendaria" && rarezaFruta === "Legendaria") ||
+          (rareza === "Rara" && rarezaFruta === "Rara") ||
+          (rareza === "Comun" && rarezaFruta === "Común");
+
+        filas[i].style.display = (coincideTexto && coincideRareza) ? "" : "none";
+      }
+    }
+  </script>
+</body>
+</html>
